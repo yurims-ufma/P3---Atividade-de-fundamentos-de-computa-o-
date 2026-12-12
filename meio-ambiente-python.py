@@ -62,7 +62,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
 
 
 def avaliar_praia(dados_praia):
@@ -99,3 +98,5 @@ def escolher_praia(dados):
             return nomes[escolha - 1]
 
         print("Opção invalida, digite novamente.")
+
+    main()
