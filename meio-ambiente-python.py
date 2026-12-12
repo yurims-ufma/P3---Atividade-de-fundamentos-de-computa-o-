@@ -63,3 +63,39 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def avaliar_praia(dados_praia):
+    coliformes = dados_praia["coliformes"]
+    chuva = dados_praia["chuva_24h"]
+
+    if coliformes > LIMITE_COLIFORMES:
+        return "IMPROPRIA PARA BANHO", "Coliformes acima do limite"
+
+    elif chuva:
+        return "IMPROPRIA / CAUTELA", "Chuva nas ultimas 24h"
+
+    else:
+        return "PROPRIA PARA BANHO", "Dentro do limite e sem chuva recente"
+
+
+def escolher_praia(dados):
+
+    nomes = list(dados.keys())
+
+    print("========================================")
+    print("       === Praias de São Luís ===")
+    print("========================================")
+
+    for i in range(len(nomes)):
+        print(f"{i + 1}. {nomes[i]}")
+
+    print("========================================")
+
+    while True:
+        escolha = ler_opcao_inteira("Escolha o numero da praia: ")
+
+        if 1 <= escolha <= len(nomes):
+            return nomes[escolha - 1]
+
+        print("Opção invalida, digite novamente.")
