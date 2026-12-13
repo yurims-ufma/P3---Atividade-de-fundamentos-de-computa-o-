@@ -98,7 +98,37 @@ def escolher_praia(dados):
             return nomes[escolha - 1]
 
         print("Opção invalida, digite novamente.")
+def ver_estatisticas(dados)
+    print("=========================================")
+    print("     === Estatísticas ===    ")
+    print("=========================================")
 
+    soma = 0.0
+    for info in dados.values():
+        soma += infa["coliformes"]
+
+    if soma > 0:
+        print(" Percentual de Coliformes por Praia: ")
+        for praia, info in dados.itens():
+            perc = (info["coliformes"] / soma) * 100
+            print(f"{praia}: {perc: .2f}%")
+    else:
+        print(" Não há medições registradas para gerar estatísticas. ")
+        
+    print("=========================================")
+    print("     === Gráfico ===    ")
+    print("=========================================")
+
+    if soma > 0:
+        for praia, info in dados.items()
+            print(f"{praia}: ", end="")
+            barra = int(info["coliformes"] / 50)
+            for a in range(barra):
+                print("", end="")
+            print("\n")
+    else:
+        print("Não podemos montar os Gráficos")
+        
 def consultar_praias(dados):
     print("== Consultar Medições das Praias ==")
     soma = 0.0
