@@ -1,130 +1,147 @@
 # P3 - Atividade de Fundamentos De Computação
 Docente: Rondineli Seba Salomão
 Discentes:João da Rocha Pereira, Manoel Pinheiro de Moura Carvalhedo, Ricardo Victor Lima Araùjo, Yuri Melo Souza
-🌊 Balneabilidade em São Luís
 
-Informação clara, acessível e confiável para aproveitar o litoral ludovicense com mais segurança, saúde e consciência ambiental.
+# 🌊 Balneabilidade em São Luís
 
-Seja muito bem-vindo(a) a este projeto! A ideia aqui é aproximar dados técnicos de monitoramento ambiental do cotidiano de quem vive, visita ou cuida das praias de São Luís. Muitas vezes, informações importantes sobre a qualidade da água ficam dispersas ou difíceis de interpretar na hora de decidir um passeio — e este projeto nasce justamente para tornar esse acesso mais simples, transparente e humano.
+Seja muito bem-vindo(a) a este projeto. A proposta aqui é aproximar dados técnicos de monitoramento ambiental do cotidiano de quem vive, visita ou cuida das praias de São Luís. Muitas vezes, informações importantes sobre a qualidade da água ficam dispersas ou difíceis de interpretar na hora de decidir um passeio — e este projeto nasce justamente para tornar esse acesso mais simples, transparente e humano.
 
-📍 Etapa 1 – Compreensão do problema
+### 📌 Guia Rápido de Leitura dos Status
 
-Qual problema será resolvido? A dificuldade de moradores, turistas e banhistas de São Luís consultarem de forma rápida, clara e acessível se um trecho de praia está próprio ou impróprio para banho com base na concentração de coliformes fecais (medida em NMP/100 mL) e em condições ambientais associadas (como chuvas recentes).
+* **`PRÓPRIA PARA BANHO`:** Concentrações de coliformes dentro do limite aceitável e sem alerta de chuva nas últimas 24 horas.
+* **`IMPRÓPRIA / ATENÇÃO (CHUVA)`:** Episódio de chuva nas últimas 24 horas, com risco de escoamento superficial e drenagem urbana.
+* **`IMPRÓPRIA PARA BANHO`:** Última medição acima do limite de alerta ou percentual recorrente de amostras fora da faixa aceitável.
 
-Quem será beneficiado? Frequentadores das praias ludovicenses (moradores, famílias, praticantes de esportes aquáticos e turistas), além de projetos de educação ambiental e conscientização sobre saneamento e saúde pública.
+---
 
-Como a computação pode contribuir? Automatizando a leitura e classificação dos dados de monitoramento por ponto de coleta, aplicando regras de decisão consistentes, gerando alertas visuais imediatos (ex.: PRÓPRIA, ATENÇÃO / CHUVA RECENTE, IMPRÓPRIA) e permitindo consultas rápidas por praia ou histórico recente.
+## 📍 Etapa 1 – Compreensão do problema
 
-🧩 Como o projeto se organiza na prática
+### 🎯 Qual problema será resolvido?
+A dificuldade de moradores, turistas e banhistas de São Luís consultarem de forma rápida, clara e acessível se um trecho de praia está próprio ou impróprio para banho com base na concentração de coliformes fecais (ou termotolerantes, medida em `NMP/100 mL` — Número Mais Provável por 100 mililitros) e em condições ambientais associadas, como chuvas recentes e escoamento urbano.
 
-Para que a informação faça sentido no dia a dia de quem consulta, o projeto é pensado em torno de três pilares principais:
+### 👥 Quem será beneficiado?
+Frequentadores das praias ludovicenses (moradores, famílias, praticantes de esportes aquáticos, pescadores artesanais e turistas), além de iniciativas de educação ambiental, pesquisadores e ações de conscientização sobre saneamento básico e saúde pública.
 
-Pontos de monitoramento: Organização das informações por trechos/pontos de coleta do litoral, facilitando a busca por localidade.
+### 💻 Como a computação pode contribuir?
+Automatizando a leitura, validação e classificação dos dados de monitoramento por ponto de coleta, aplicando regras de decisão consistentes e auditáveis, gerando alertas visuais imediatos (ex.: `PRÓPRIA PARA BANHO`, `IMPRÓPRIA / ATENÇÃO (CHUVA)`, `IMPRÓPRIA PARA BANHO`) e permitindo consultas rápidas por praia, ponto ou histórico recente, além de consolidar resumos estatísticos do litoral.
 
-Critérios e contexto ambiental: Combinação dos indicadores de coliformes fecais (NMP/100 mL) com fatores que influenciam a qualidade da água, como episódios de chuva recente.
+### 🧩 Organização prática e diferenciais
 
-Comunicação visual imediata: Tradução dos resultados em status diretos (PRÓPRIA, ATENÇÃO / CHUVA RECENTE, IMPRÓPRIA) e visualização do histórico recente para acompanhar tendências ao longo do tempo.
+* **Pontos de monitoramento:** Organização das informações por praias e trechos/pontos de coleta do litoral de São Luís (como Ponta d'Areia, São Marcos, Calhau, Olho d'Água e Araçagi), facilitando a busca por localidade.
+* **Critérios e contexto ambiental:** Combinação dos indicadores microbiológicos (`NMP/100 mL`) com fatores ambientais que alteram rapidamente a qualidade da água, como chuvas nas últimas 24 horas e presença de galerias pluviais ou córregos.
+* **Comunicação visual imediata:** Tradução de séries numéricas e condições climáticas em status diretos e justificativas claras, acompanhadas do histórico recente para observar tendências.
+* **Acolhimento e clareza:** Linguagem acessível para que qualquer pessoa — não apenas especialistas — entenda o cenário e o motivo da sinalização antes de entrar no mar.
+* **Prevenção e cuidado:** Apoia escolhas mais seguras para a saúde dos banhistas (reduzindo riscos gastrointestinais, dermatológicos ou de infecções) e para o lazer em família.
+* **Educação e cidadania:** Dá visibilidade ao impacto do saneamento e do descarte irregular de resíduos sobre o ecossistema costeiro de forma construtiva e educativa.
 
-💡 O que torna essa iniciativa especial
+---
 
-Acolhimento e clareza: Pensado para qualquer pessoa — não apenas para especialistas — entender rapidamente o cenário antes de ir à praia.
+## 🧠 Etapa 2 – Pensamento computacional
 
-Prevenção e cuidado: Apoia escolhas mais seguras para a saúde dos banhistas e para o lazer em família.
+> *"Mais do que lidar com números isolados, a proposta traduz variáveis técnicas — como concentração de coliformes fecais e chuvas recentes — em uma sinalização compreensível e útil para o público."*
 
-Educação e cidadania: Contribui para dar visibilidade ao tema do saneamento e da preservação costeira de forma construtiva e educativa.
+As praias da ilha de São Luís fazem parte da paisagem, do lazer e da vida cotidiana da cidade — mas avaliar se o banho de mar está propício exige atenção a variáveis ambientais concretas. Este projeto aplica os pilares do pensamento computacional para estruturar um sistema capaz de organizar pontos de coleta, processar indicadores essenciais e apresentar uma leitura direta sobre a balneabilidade de cada trecho analisado.
 
-🗺️ Visão de evolução do projeto
+### 🔨 Decomposição do problema
+O sistema é dividido em quatro módulos ou etapas independentes para facilitar a construção, os testes e a manutenção:
 
-Este repositório está estruturado a partir da Etapa 1 – Compreensão do problema, estabelecendo a base conceitual e o propósito da solução. A partir daqui, o projeto pode evoluir naturalmente para:
+1. **Cadastro / seleção de pontos:** Organização e seleção dos trechos e pontos de monitoramento nas praias de São Luís, associando cada registro à sua localização.
+2. **Entrada ou simulação de medições:** Recebimento ou simulação das séries de coliformes (`NMP/100 mL`), da ocorrência de chuva nas últimas 24h e dos parâmetros de limite adotados no modelo.
+3. **Validação e classificação:** Verificação da consistência dos dados (como listas não vazias e valores não negativos) e avaliação de cada ponto segundo faixas e regras de decisão para definir o status e o motivo.
+4. **Exibição e resumo:** Apresentação do painel com a sinalização individual de cada ponto, justificativa do resultado e um resumo geral consolidado das praias analisadas.
 
-Definição detalhada das regras de classificação e estrutura dos dados de entrada;
-
-Desenvolvimento da lógica de processamento e consulta por ponto ou período;
-
-Criação de uma interface amigável e responsiva para visualização rápida dos status e históricos.
-
-🤝 Contribuições e feedback
-
-Sugestões, ideias de melhoria, correções ou trocas de experiência sobre dados ambientais, educação costeira ou desenvolvimento são super bem-vindas! Sinta-se à vontade para abrir uma issue ou compartilhar suas impressões.
-
-📍 Etapa 2 – Pensamento Computacional· Modelagem lógica para o monitoramento da qualidade da água e sinalização clara para o litoral ludovicense.
-
-📌 Sobre o Projeto
-
-As praias de São Luís fazem parte da paisagem, do lazer e da vida cotidiana da cidade — mas avaliar se o banho de mar está propício exige atenção a fatores ambientais concretos. Este projeto aplica os pilares do pensamento computacional para estruturar um sistema capaz de organizar pontos de coleta, processar indicadores essenciais e apresentar uma leitura direta sobre a balneabilidade de cada trecho analisado.
-
-Mais do que lidar com números isolados, a proposta traduz variáveis técnicas (como concentração de coliformes fecais e chuvas recentes) em uma sinalização compreensível e útil para o público.
-
-
-🧠 Pensamento Computacional Aplicado
-
-1. Decomposição do Problema
-O sistema é dividido em quatro etapas independentes para tornar a construção, a manutenção e a verificação mais claras:
-
-1. Cadastro / seleção de pontos:Organização e escolha dos pontos de monitoramento nas praias de São Luís.
-2. Entrada ou simulação de medições:Registro ou simulação dos níveis de coliformes fecais (`NMP/100 mL`) e da ocorrência de chuva nas últimas 24h.
-3. Validação e classificação:Avaliação de cada amostra ou ponto com base em faixas e critérios definidos para determinar a condição de balneabilidade.
-4. Exibição e resumo:Apresentação da sinalização final de cada ponto e de um resumo geral das praias analisadas.
-
-2. Identificação de Padrões
+### 🔎 Identificação de padrões
 A lógica do modelo considera comportamentos recorrentes observados no monitoramento costeiro e urbano:
 
-* Efeito das chuvas:Concentrações mais altas de coliformes costumam aparecer após chuvas, impulsionadas pelo escoamento superficial e pela drenagem.
-* Proximidade de descargas:Áreas próximas a saídas de drenagem ou esgoto merecem atenção especial na leitura dos resultados.
-* Avaliação periódica e faixas:A classificação apoia-se em faixas de limite e na recorrência das medições para acompanhar mudanças ao longo do tempo.
+* **Efeito das chuvas:** Concentrações mais elevadas de microrganismos indicadores costumam surgir após chuvas, impulsionadas pela lavagem de superfícies impermeáveis, enxurradas e drenagem urbana.
+* **Proximidade de descargas:** Trechos próximos a saídas de drenagem pluvial, canais ou esgoto exigem atenção redobrada na interpretação dos resultados.
+* **Recorrência e faixas de limite:** Analisar apenas uma medição isolada pode esconder recorrências; por isso, combinar a última leitura com o percentual de amostras acima do limite ajuda a identificar padrões ao longo do tempo.
 
-3. Abstração
-Para manter o protótipo objetivo e focado na regra de decisão, cada ponto de praia é representado apenas pelos dados essenciais, deixando de lado complexidades físicas externas ao escopo do protótipo:
+### 🧱 Abstração
+Para manter o protótipo objetivo e focado na regra de decisão, cada ponto de praia é modelado apenas pelos dados essenciais ao cálculo da balneabilidade, deixando de lado variáveis físicas e oceanográficas mais complexas (como marés, correntes, salinidade, radiação solar ou temperatura da água) nesta fase inicial:
 
-| Atributo | Descrição |
-| :--- | :--- |
-| `nome_praia` | Nome da praia monitorada em São Luís |
-| `ponto_coleta` | Identificação ou localização específica do ponto amostrado |
-| `historico_coliformes` | Registros das medições de coliformes fecais (`NMP/100 mL`) |
-| `chuva_24h` | Indicador/registro de ocorrência de chuva nas últimas 24 horas |
+| Atributo | Tipo / Formato | Descrição |
+| :--- | :--- | :--- |
+| `nome_praia` | Texto (`str`) | Nome da praia monitorada em São Luís (ex.: `"Praia de São Marcos"`) |
+| `ponto_coleta` | Texto (`str`) | Identificação ou referência local do ponto amostrado (ex.: `"P02 - Próximo ao posto salva-vidas"`) |
+| `historico_coliformes` | Lista numérica (`list[int \| float]`) | Sequência cronológica das medições de coliformes (`NMP/100 mL`) |
+| `chuva_24h` | Booleano (`bool`) | Indica se houve chuva nas últimas 24 horas (`True` / `False`) |
 
-#4. Estratégia de Solução
-A solução será desenvolvida como um programa modular em Python com as seguintes responsabilidades principais:
+### 🛠️ Definição de uma estratégia de solução
+A solução será desenvolvida como um programa modular em Python com responsabilidades bem separadas:
 
-* Armazenar os dados dos pontos de monitoramento de São Luís.
-* Calcular a condição atual de cada ponto segundo faixas e critérios estabelecidos no código.
-* Exibir um painel no terminal com sinalização clara e resumo geral para o usuário.
+* **Camada de dados / simulação:** Armazenar ou gerar cenários de teste com os pontos de monitoramento de São Luís.
+* **Camada de regras e classificação:** Validar entradas, calcular indicadores (`ultima_medicao` e `percentual_acima`) e determinar `status` e `motivo` com base em `limite_alerta`.
+* **Camada de apresentação:** Exibir um painel claro no terminal com o diagnóstico de cada ponto e um resumo geral (quantidade de pontos próprios, em atenção/chuva e impróprios).
 
-🔄 Visão Geral do Fluxo
+---
 
-[Pontos em São Luís] + [Coliformes (NMP/100 mL) & Chuva 24h]
-                          │
-                          ▼
-          [Validação e Classificação por Faixas]
-                          │
-                          ▼
-     [Painel no Terminal com Sinalização + Resumo Geral]
+## 🔄 Etapa 3 – Representação da solução
 
+### ⚙️ Identificação das entradas, processamento e saídas
 
+* **Entradas:**
+  * Lista de pontos de monitoramento cadastrados ou simulados em São Luís.
+  * Histórico de medições em `NMP/100 mL` por ponto (`amostras_nmp_100ml`).
+  * Indicador booleano de chuva nas últimas 24 horas (`chuva_24h`).
+  * Limite de referência configurável (`limite_alerta`, padrão `1000` NMP/100 mL) e percentual máximo tolerado de amostras acima do limite (`20%`).
+* **Processamento:**
+  * Validação básica dos registros (ex.: verificar se há ao menos uma amostra e se os valores são numéricos e não negativos).
+  * Obtenção da medição mais recente (`ultima_medicao`) e cálculo do percentual de amostras acima de `limite_alerta` (`percentual_acima`).
+  * Aplicação da regra condicional com ordem de prioridade: excesso microbiológico (`ultima_medicao > limite_alerta` ou `percentual_acima > 20%`) tem prioridade sobre o alerta isolado de chuva nas últimas 24h (`chuva_24h == VERDADEIRO`), e caso contrário o ponto é classificado como próprio.
+  * Contabilização dos totais por categoria para compor o resumo geral.
+* **Saídas:**
+  * Para cada ponto: identificação (`praia` e `ponto`), `ultima_medicao`, `percentual_acima` (quando aplicável), `status` (`IMPRÓPRIA PARA BANHO`, `IMPRÓPRIA / ATENÇÃO (CHUVA)` ou `PRÓPRIA PARA BANHO`) e `motivo` (justificativa legível).
+  * Resumo geral consolidado dos pontos analisados no painel.
+
+### 🗂️ Representação dos dados utilizados
+
+```text
 Registro_Praia = {
     "praia": Texto (ex.: "Praia de São Marcos"),
     "ponto": Texto (ex.: "P02 - Próximo ao posto salva-vidas"),
     "amostras_nmp_100ml": Lista de números reais/inteiros (ex.: [320, 450, 280, 510, 600]),
     "chuva_24h": Booleano (Verdadeiro/Falso)
 }
-```[cite: 1]
+```
 
----
+### 📊 Fluxograma e pseudocódigo
 
-## 🔄 Fluxo da Solução
+```text
+[Pontos em São Luís] + [Coliformes (NMP/100 mL) & Chuva 24h]
+                          │
+                          ▼
+             [Validação dos Dados de Entrada]
+                          │
+                          ▼
+       [Cálculo da Última Medição e % Acima do Limite]
+                          │
+                          ▼
+          [Classificação por Critérios e Prioridade]
+                          │
+                          ▼
+     [Painel no Terminal com Sinalização + Resumo Geral]
+```
 
-O algoritmo percorre os pontos cadastrados em São Luís, calcula a última medição e o percentual de amostras acima do limite, prioriza alertas de limite ou chuva nas últimas 24h e exibe o status com a respectiva justificativa[cite: 1, 2]:
+O algoritmo percorre os pontos cadastrados em São Luís, calcula a última medição e o percentual de amostras acima do limite, prioriza alertas de limite ou chuva nas últimas 24h e exibe o status com a respectiva justificativa:
 
 ```text
 INICIO
-    DEFINIR limite_alerta = 1000   // NMP/100 mL (ajustável conforme critério adotado)
+    DEFINIR limite_alerta = 1000         // NMP/100 mL (ajustável conforme critério adotado)
+    DEFINIR limite_percentual = 20       // Percentual máximo de amostras acima do limite
     CARREGAR lista de pontos das praias de São Luís
 
     PARA CADA ponto NA lista:
-        OBTER ultima_medicao = ultimo valor de ponto.amostras_nmp_100ml
-        CALCULAR percentual_acima = (quantidade de amostras > limite_alerta / total de amostras) * 100
+        SE ponto.amostras_nmp_100ml ESTIVER VAZIA ENTAO
+            EXIBIR ponto.praia, ponto.ponto, "SEM DADOS", "Nenhuma amostra registrada"
+            CONTINUAR PARA PROXIMO PONTO
+        FIM SE
 
-        SE ultima_medicao > limite_alerta OU percentual_acima > 20 ENTAO
+        OBTER ultima_medicao = ultimo valor de ponto.amostras_nmp_100ml
+        CONTAR qtd_acima = quantidade de valores em ponto.amostras_nmp_100ml > limite_alerta
+        CALCULAR percentual_acima = (qtd_acima / total de amostras) * 100
+
+        SE ultima_medicao > limite_alerta OU percentual_acima > limite_percentual ENTAO
             status = "IMPRÓPRIA PARA BANHO"
             motivo = "Coliformes acima do limite aceitável"
         SENAO SE ponto.chuva_24h == VERDADEIRO ENTAO
@@ -137,22 +154,18 @@ INICIO
 
         EXIBIR ponto.praia, ponto.ponto, ultima_medicao, status, motivo
     FIM PARA
+
+    EXIBIR resumo geral (total de pontos, próprias, atenção/chuva e impróprias)
 FIM
-```[cite: 2]
+```
 
----
+## 🚀 Evolução e Contribuições
 
-## 🚀 Onde Queremos Chegar
+### 🛣️ Roadmap do projeto
+* **Agora:** Estruturação da lógica de balneabilidade, validação de entradas e representação dos dados por ponto em São Luís.
+* **Em seguida:** Implementação do código em Python, consolidação do resumo das praias monitoradas e testes com diferentes cenários (seca, chuva recente, recorrência alta e bordas de limite).
+* **Evolução com IA:** Previsão de risco pós-chuva, detecção de anomalias nas séries históricas, interface amigável e geração de orientações acessíveis para a comunidade.
 
-- **Agora:** estruturação da lógica de balneabilidade, validação de entradas e representação dos dados por ponto em São Luís[cite: 1, 2].
-- **Em seguida:** implementação do código, consolidação do resumo das praias monitoradas e testes com diferentes cenários[cite: 1, 2].
-- **Evolução com IA:** previsão de risco pós-chuva, detecção de anomalias e geração de orientações acessíveis para a comunidade.
-
----
-
-## 🌴 Feito com Carinho por São Luís
-
-Se você quer somar ideias, sugerir melhorias, contribuir com código ou ajudar na parte de dados e IA, este repositório está de portas abertas. Abra uma *issue* ou envie um *pull request* — toda colaboração ajuda a cuidar melhor das nossas praias.
 ```
 Etapa 5 – Reflexão crítica
 João da Rocha Pereira
