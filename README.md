@@ -1,6 +1,14 @@
 # P3 - Atividade de Fundamentos De Computação
-Docente: Rondineli Seba Salomão
-Discentes:João da Rocha Pereira, Manoel Pinheiro de Moura Carvalhedo, Ricardo Victor Lima Araùjo, Yuri Melo Souza
+# Monitoramento de Coliformes Fecais nas Praias de São Luís — MA
+
+* **Instituição:** Universidade Federal do Maranhão (UFMA)
+* **Curso:** Ciência e Tecnologia
+* **Disciplina:** Fundamentos da Computação
+* **Docente:** Rondineli Seba Salomão
+* **Discentes:** João da Rocha Pereira, Manoel Pinheiro de Moura Carvalhedo, Ricardo Victor Lima Araújo, Yuri Melo Souza
+* **Descrição do Problema:** Avaliar a concentração de coliformes fecais nas praias de São Luís — MA para identificar a condição de balneabilidade e informar se o local está próprio ou impróprio para banho, prevenindo riscos à saúde pública e ao meio ambiente.
+* **Fundamentos Computacionais Utilizados:** Lógica de programação, estruturas de controle (condicionais e repetição), tipos e estruturas de dados, operações de entrada, processamento e saída (E/P/S), modularidade e validação de dados.
+* **Solução Proposta:** Programa que mede/processa os índices de coliformes fecais das praias de São Luís e emite uma sinalização clara indicando se a praia está própria ou imprópria para banho[cite: 1].
 
 # 🌊 Balneabilidade em São Luís
 
