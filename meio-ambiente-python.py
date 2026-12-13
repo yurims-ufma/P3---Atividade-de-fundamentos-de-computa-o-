@@ -99,8 +99,7 @@ def escolher_praia(dados):
 
         print("Opção invalida, digite novamente.")
 
-    main()
-    def consultar_praias(dados):
+        def consultar_praias(dados):
     print("== Consultar Medições das Praias ==")
     soma = 0.0
 
@@ -132,3 +131,6 @@ def consultar_balneabilidade(dados):
             print(f"[{status}] {praia} - {motivo}")
 
     print(f"\nResumo: {proprias} praia(s) própria(s) | {improprias} praia(s) imprópria(s)/atenção")
+  
+    main()
+
