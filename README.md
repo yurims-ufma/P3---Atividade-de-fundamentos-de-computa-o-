@@ -99,3 +99,57 @@ A solução será desenvolvida como um programa modular em Python com as seguint
                           │
                           ▼
      [Painel no Terminal com Sinalização + Resumo Geral]
+
+
+Registro_Praia = {
+    "praia": Texto (ex.: "Praia de São Marcos"),
+    "ponto": Texto (ex.: "P02 - Próximo ao posto salva-vidas"),
+    "amostras_nmp_100ml": Lista de números reais/inteiros (ex.: [320, 450, 280, 510, 600]),
+    "chuva_24h": Booleano (Verdadeiro/Falso)
+}
+```[cite: 1]
+
+---
+
+## 🔄 Fluxo da Solução
+
+O algoritmo percorre os pontos cadastrados em São Luís, calcula a última medição e o percentual de amostras acima do limite, prioriza alertas de limite ou chuva nas últimas 24h e exibe o status com a respectiva justificativa[cite: 1, 2]:
+
+```text
+INICIO
+    DEFINIR limite_alerta = 1000   // NMP/100 mL (ajustável conforme critério adotado)
+    CARREGAR lista de pontos das praias de São Luís
+
+    PARA CADA ponto NA lista:
+        OBTER ultima_medicao = ultimo valor de ponto.amostras_nmp_100ml
+        CALCULAR percentual_acima = (quantidade de amostras > limite_alerta / total de amostras) * 100
+
+        SE ultima_medicao > limite_alerta OU percentual_acima > 20 ENTAO
+            status = "IMPRÓPRIA PARA BANHO"
+            motivo = "Coliformes acima do limite aceitável"
+        SENAO SE ponto.chuva_24h == VERDADEIRO ENTAO
+            status = "IMPRÓPRIA / ATENÇÃO (CHUVA)"
+            motivo = "Evitar banho nas 24h após chuva"
+        SENAO
+            status = "PRÓPRIA PARA BANHO"
+            motivo = "Parâmetros dentro do limite"
+        FIM SE
+
+        EXIBIR ponto.praia, ponto.ponto, ultima_medicao, status, motivo
+    FIM PARA
+FIM
+```[cite: 2]
+
+---
+
+## 🚀 Onde Queremos Chegar
+
+- **Agora:** estruturação da lógica de balneabilidade, validação de entradas e representação dos dados por ponto em São Luís[cite: 1, 2].
+- **Em seguida:** implementação do código, consolidação do resumo das praias monitoradas e testes com diferentes cenários[cite: 1, 2].
+- **Evolução com IA:** previsão de risco pós-chuva, detecção de anomalias e geração de orientações acessíveis para a comunidade.
+
+---
+
+## 🌴 Feito com Carinho por São Luís
+
+Se você quer somar ideias, sugerir melhorias, contribuir com código ou ajudar na parte de dados e IA, este repositório está de portas abertas. Abra uma *issue* ou envie um *pull request* — toda colaboração ajuda a cuidar melhor das nossas praias.
