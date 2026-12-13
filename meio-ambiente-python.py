@@ -100,3 +100,35 @@ def escolher_praia(dados):
         print("Opção invalida, digite novamente.")
 
     main()
+    def consultar_praias(dados):
+    print("== Consultar Medições das Praias ==")
+    soma = 0.0
+
+    for praia, info in dados.items():
+        status, motivo = avaliar_praia(info)
+        chuva_texto = "Sim" if info["chuva_24h"] else "Não"
+        print(
+            f"{praia}: {info['coliformes']:.1f} NMP/100mL | "
+            f"Chuva 24h: {chuva_texto} -> {status} ({motivo})"
+        )
+        soma += info["coliformes"]
+
+    media = soma / len(dados)
+    print(f"Média geral de coliformes entre as praias: {media:.1f} NMP/100 mL")
+
+
+def consultar_balneabilidade(dados):
+    print("== Sinalização para Banho ==")
+    proprias = 0
+    improprias = 0
+
+    for praia, info in dados.items():
+        status, motivo = avaliar_praia(info)
+        if status == "PRÓPRIA PARA BANHO":
+            proprias += 1
+            print(f"[PRÓPRIA] {praia} - {motivo}")
+        else:
+            improprias += 1
+            print(f"[{status}] {praia} - {motivo}")
+
+    print(f"\nResumo: {proprias} praia(s) própria(s) | {improprias} praia(s) imprópria(s)/atenção")
