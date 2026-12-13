@@ -124,7 +124,7 @@ def ver_estatisticas(dados)
             print(f"{praia}: ", end="")
             barra = int(info["coliformes"] / 50)
             for a in range(barra):
-                print("", end="")
+                print("█", end="")
             print("\n")
     else:
         print("Não podemos montar os Gráficos")
