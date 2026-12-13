@@ -1,5 +1,6 @@
-# P3---Atividade-de-fundamentos-de-computa-o-
-
+# P3 - Atividade de Fundamentos De Computação
+Docente: Rondineli Seba Salomão
+Discentes:João da Rocha Pereira, Manoel Pinheiro de Moura Carvalhedo, Ricardo Victor Lima Araùjo, Yuri Melo Souza
 🌊 Balneabilidade em São Luís
 
 Informação clara, acessível e confiável para aproveitar o litoral ludovicense com mais segurança, saúde e consciência ambiental.
@@ -45,3 +46,56 @@ Criação de uma interface amigável e responsiva para visualização rápida do
 🤝 Contribuições e feedback
 
 Sugestões, ideias de melhoria, correções ou trocas de experiência sobre dados ambientais, educação costeira ou desenvolvimento são super bem-vindas! Sinta-se à vontade para abrir uma issue ou compartilhar suas impressões.
+
+📍 Etapa 2 – Pensamento Computacional· Modelagem lógica para o monitoramento da qualidade da água e sinalização clara para o litoral ludovicense.
+
+📌 Sobre o Projeto
+
+As praias de São Luís fazem parte da paisagem, do lazer e da vida cotidiana da cidade — mas avaliar se o banho de mar está propício exige atenção a fatores ambientais concretos. Este projeto aplica os pilares do pensamento computacional para estruturar um sistema capaz de organizar pontos de coleta, processar indicadores essenciais e apresentar uma leitura direta sobre a balneabilidade de cada trecho analisado.
+
+Mais do que lidar com números isolados, a proposta traduz variáveis técnicas (como concentração de coliformes fecais e chuvas recentes) em uma sinalização compreensível e útil para o público.
+
+
+🧠 Pensamento Computacional Aplicado
+
+1. Decomposição do Problema
+O sistema é dividido em quatro etapas independentes para tornar a construção, a manutenção e a verificação mais claras:
+
+1. Cadastro / seleção de pontos:Organização e escolha dos pontos de monitoramento nas praias de São Luís.
+2. Entrada ou simulação de medições:Registro ou simulação dos níveis de coliformes fecais (`NMP/100 mL`) e da ocorrência de chuva nas últimas 24h.
+3. Validação e classificação:Avaliação de cada amostra ou ponto com base em faixas e critérios definidos para determinar a condição de balneabilidade.
+4. Exibição e resumo:Apresentação da sinalização final de cada ponto e de um resumo geral das praias analisadas.
+
+2. Identificação de Padrões
+A lógica do modelo considera comportamentos recorrentes observados no monitoramento costeiro e urbano:
+
+* Efeito das chuvas:Concentrações mais altas de coliformes costumam aparecer após chuvas, impulsionadas pelo escoamento superficial e pela drenagem.
+* Proximidade de descargas:Áreas próximas a saídas de drenagem ou esgoto merecem atenção especial na leitura dos resultados.
+* Avaliação periódica e faixas:A classificação apoia-se em faixas de limite e na recorrência das medições para acompanhar mudanças ao longo do tempo.
+
+3. Abstração
+Para manter o protótipo objetivo e focado na regra de decisão, cada ponto de praia é representado apenas pelos dados essenciais, deixando de lado complexidades físicas externas ao escopo do protótipo:
+
+| Atributo | Descrição |
+| :--- | :--- |
+| `nome_praia` | Nome da praia monitorada em São Luís |
+| `ponto_coleta` | Identificação ou localização específica do ponto amostrado |
+| `historico_coliformes` | Registros das medições de coliformes fecais (`NMP/100 mL`) |
+| `chuva_24h` | Indicador/registro de ocorrência de chuva nas últimas 24 horas |
+
+#4. Estratégia de Solução
+A solução será desenvolvida como um programa modular em Python com as seguintes responsabilidades principais:
+
+* Armazenar os dados dos pontos de monitoramento de São Luís.
+* Calcular a condição atual de cada ponto segundo faixas e critérios estabelecidos no código.
+* Exibir um painel no terminal com sinalização clara e resumo geral para o usuário.
+
+🔄 Visão Geral do Fluxo
+
+[Pontos em São Luís] + [Coliformes (NMP/100 mL) & Chuva 24h]
+                          │
+                          ▼
+          [Validação e Classificação por Faixas]
+                          │
+                          ▼
+     [Painel no Terminal com Sinalização + Resumo Geral]
