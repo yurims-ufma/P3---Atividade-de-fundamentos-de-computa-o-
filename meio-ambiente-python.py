@@ -131,6 +131,52 @@ def consultar_balneabilidade(dados):
             print(f"[{status}] {praia} - {motivo}")
 
     print(f"\nResumo: {proprias} praia(s) própria(s) | {improprias} praia(s) imprópria(s)/atenção")
-  
+
+
+def registrar_medicao(dados):
+    operador_medicao = 1
+    while operador_medicao != 3:
+        print("=============================================")
+        print("=== Registrar Medição / Chuva ===")
+        print("=============================================")
+        print("1. Registrar Nova Medição de Coliformes")
+        print("2. Atualizar Chuva nas Últimas 24h")
+        print("3. Voltar ao Menu Principal")
+        print("=============================================")
+        escolha = ler_opcao_inteira("Digite a opção: ")
+        match escolha:
+            case 1:
+                praia = escolher_praia(dados)
+                while True:
+                    valor = float(input("Digite os coliformes (NMP/100 mL): "))
+                    if valor >= 0:
+                        dados[praia]["coliformes"] = valor
+                        print("Medição Cadastrada!")
+                        break
+                    else
+                        print("Valor Inválido, informe Novamente")
+            case 2:
+                praia = escolher_praia(dados)
+                print("1. Sim (houve chuva nas útimas 24h)")
+                print("2. Não (sem chuva nas últimas 24h)")
+                while True:
+                    op_chuva = ler_opcao_inteira("Digite a opção: ")
+                    if op_chuva == 1:
+                        dados[praia]["chuva_24h"] = True
+                        print("Chuva registrada!")
+                        break
+                    elif op_chuva == 2:
+                        dados[praia]["chuva_24h"] = False
+                        print("Sem chuva registrada!")
+                        break
+                    else:
+                        print("Opção Inválida, informe novamente")
+            case 3:
+                print("Voltando...")
+                operador_medicao = 3
+            case _:
+                print("Opção Inválida")
+            
+                                
     main()
 
