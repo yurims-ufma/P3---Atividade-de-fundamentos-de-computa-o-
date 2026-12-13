@@ -99,7 +99,7 @@ def escolher_praia(dados):
 
         print("Opção invalida, digite novamente.")
 
-        def consultar_praias(dados):
+def consultar_praias(dados):
     print("== Consultar Medições das Praias ==")
     soma = 0.0
 
