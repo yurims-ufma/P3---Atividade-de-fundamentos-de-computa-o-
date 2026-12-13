@@ -153,3 +153,21 @@ FIM
 ## 🌴 Feito com Carinho por São Luís
 
 Se você quer somar ideias, sugerir melhorias, contribuir com código ou ajudar na parte de dados e IA, este repositório está de portas abertas. Abra uma *issue* ou envie um *pull request* — toda colaboração ajuda a cuidar melhor das nossas praias.
+```
+Etapa 5 – Reflexão crítica
+João da Rocha Pereira
+ * Aprendizados: Entendi melhor a lógica e a organização por trás do projeto.
+ * Qualidade da água e saúde ambiental em São Luís: Aproximou o tema da realidade local e do dia a dia.
+ * Dificuldades e como foram superadas: Tive alguns percalços no caminho, mas fomos ajustando juntos e deu tudo certo.
+Manoel Pinheiro de Moura Carvalhedo
+ * Aprendizados: Reforcei pontos importantes de programação e estruturação.
+ * Qualidade da água e saúde ambiental em São Luís: Mostrou como aplicar o conteúdo a uma questão da cidade.
+ * Dificuldades e como foram superadas: Houve uns tropeços iniciais, resolvidos com calma e conversa na equipe.
+Ricardo Victor Lima Araújo
+ * Aprendizados: Ganhei mais clareza na hora de estruturar o raciocínio.
+ * Qualidade da água e saúde ambiental em São Luís: Deu mais sentido prático ligar a ideia a um problema real daqui.
+ * Dificuldades e como foram superadas: Enfrentei algumas partes mais travadas, mas conseguimos contornar testando.
+Yuri Melo Souza
+ * Aprendizados: Pratiquei bastante a lógica e a visão geral do desenvolvimento.
+ * Qualidade da água e saúde ambiental em São Luís: Conectou o trabalho a algo próximo da nossa realidade.
+ * Dificuldades e como foram superadas: Surgiram certas dúvidas durante o processo, superadas alinhando com o grupo.
